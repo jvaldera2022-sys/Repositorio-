@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me perdonas?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffeef8;
+            text-align: center;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #btnSi {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #btnNo {
+            background-color: #f44336;
+            color: white;
+            position: relative;
+        }
+
+        #mensajeOculto {
+            display: none;
+            margin-top: 20px;
+            font-size: 1.5rem;
+            color: #d63384;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>¿Me perdonas? ❤️</h1>
+        <p>Sé que me equivoqué y de verdad lo siento.</p>
+        
+        <div class="buttons">
+            <button id="btnSi" onclick="aceptar()">Sí</button>
+            <button id="btnNo" onmouseover="moverBoton()">No</button>
+        </div>
+
+        <div id="mensajeOculto">
+            ¡Gracias! Prometo recompensártelo. 🥰
+        </div>
+    </div>
+
+    <script>
+        function aceptar() {
+            document.getElementById('mensajeOculto').style.display = 'block';
+            document.querySelector('.buttons').style.display = 'none';
+            document.querySelector('h1').innerHTML = "¡Sabía que lo harías!";
+        }
+
+        function moverBoton() {
+            const btnNo = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+    </script>
+
+</body>
+</html>
